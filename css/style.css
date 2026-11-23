@@ -1267,6 +1267,51 @@ legend {
   grid-column: 1 / -1;
 }
 
+.js-validated-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.hidden {
+  display: none !important;
+}
+
+.js-validated-form .error-msg:not(.hidden) {
+  display: block;
+  visibility: visible;
+}
+
+.js-validated-form .error-msg.hidden {
+  display: block !important;
+  visibility: hidden;
+  min-height: 16px;
+}
+
+.js-validated-form [aria-invalid="true"] {
+  border-color: #f87171;
+}
+
+.success-modal-dialog {
+  border-color: #705217;
+  background: #181818;
+}
+
+.success-modal-content {
+  display: grid;
+  gap: 18px;
+  text-align: center;
+}
+
+.success-modal-content > p {
+  max-width: 480px;
+  margin: 0 auto;
+  color: var(--text-primary);
+}
+
+.success-modal-close {
+  justify-self: center;
+  min-width: 150px;
+}
+
 .modal-consent {
   display: flex;
   align-items: flex-start;
@@ -1529,6 +1574,10 @@ legend {
   }
 
   .consultation-modal-form {
+    grid-template-columns: 1fr;
+  }
+
+  .js-validated-form {
     grid-template-columns: 1fr;
   }
 

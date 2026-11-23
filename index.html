@@ -16,6 +16,7 @@
   <script src="js/comparison.js" defer></script>
   <script src="js/calculator.js" defer></script>
   <script src="js/modal.js" defer></script>
+  <script src="js/validation.js" defer></script>
 </head>
 <body class="min-h-screen overflow-x-hidden bg-[#121212] text-white antialiased">
   <a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
@@ -111,11 +112,108 @@
       <form class="lead-form" action="#" method="post"><div class="form-field"><label for="email">Електронна пошта</label><input id="email" name="email" type="email" placeholder="you@example.com" required><span class="helper-text">Введіть повну адресу пошти</span></div><button type="submit" class="btn-primary min-h-[48px] transition-all duration-300 hover:bg-[#8a661f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4c5a8]">Надіслати заявку <i class="icon fa-solid fa-arrow-right" aria-hidden="true"></i></button></form>
     </div></section>
   </main>
-  <div class="modal" id="calculator-modal" aria-hidden="true"><div class="modal-backdrop" data-modal-close></div><section class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="calculator-modal-title" tabindex="-1"><div class="modal-header"><p class="modal-label">AVORA / ВАШ ПРОЄКТ</p><button type="button" class="modal-close min-h-[44px] min-w-[44px]" data-modal-close aria-label="Закрити вікно">×</button></div><div class="modal-content"><h2 id="calculator-modal-title">Отримайте точний прорахунок</h2><p>Залиште контакти — обговоримо ваш задум і уточнимо склад проєкту.</p><div class="modal-project-summary" aria-live="polite"><p>ПАРАМЕТРИ ВАШОГО ПРОЄКТУ</p><strong id="modal-project-parameters">120 м² / Житлове</strong><span id="modal-project-cost">Приклад розрахунку $4,800 – $5,760</span></div><form class="modal-form" id="calculator-lead-form" action="#" method="post"><div class="form-field"><label for="calculator-name">Ім'я *</label><input id="calculator-name" name="name" type="text" required></div><div class="form-field"><label for="calculator-phone">Телефон *</label><input id="calculator-phone" name="phone" type="tel" required></div><div class="form-field"><label for="calculator-telegram">Telegram (необов'язково)</label><input id="calculator-telegram" name="telegram" type="text"></div><label class="modal-consent"><input type="checkbox" name="consent" required><span>Погоджуюсь на обробку персональних даних та ознайомлення з <a href="#privacy-policy-content">політикою конфіденційності</a></span></label><button type="submit" class="btn-primary min-h-[48px]">Надіслати заявку</button><p class="modal-status" id="calculator-modal-status" role="status" aria-live="polite"></p></form></div></section></div>
+  <div class="modal" id="calculator-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <section class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="calculator-modal-title" tabindex="-1">
+      <div class="modal-header"><p class="modal-label">AVORA / ВАШ ПРОЄКТ</p><button type="button" class="modal-close min-h-[44px] min-w-[44px]" data-modal-close aria-label="Закрити вікно">×</button></div>
+      <div class="modal-content">
+        <h2 id="calculator-modal-title">Отримайте точний прорахунок</h2>
+        <p>Залиште контакти — обговоримо ваш задум і уточнимо склад проєкту.</p>
+        <div class="modal-project-summary" aria-live="polite"><p>ПАРАМЕТРИ ВАШОГО ПРОЄКТУ</p><strong id="modal-project-parameters">120 м² / Житлове</strong><span id="modal-project-cost">Приклад розрахунку $4,800 – $5,760</span></div>
+        <form class="modal-form js-validated-form mx-auto w-full max-w-[620px] grid grid-cols-1 gap-4 md:grid-cols-2" id="calculatorForm" action="#" method="post" novalidate>
+          <div class="form-field min-w-0">
+            <label class="mb-2 block text-sm font-medium text-[#d4c5a8]" for="calculator-name">Ім'я *</label>
+            <input class="h-12 w-full rounded-md border border-[#4a4a4a] bg-[#121212] px-4 text-base text-white placeholder:text-[#777] transition duration-200 hover:border-[#c8a265] focus-visible:border-[#c8a265] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#705217]" id="calculator-name" name="name" type="text" required aria-invalid="false" aria-describedby="calculator-name-error">
+            <p id="calculator-name-error" class="error-msg hidden mt-1 text-xs text-red-400">Введіть ваше ім'я.</p>
+          </div>
+          <div class="form-field min-w-0">
+            <label class="mb-2 block text-sm font-medium text-[#d4c5a8]" for="calculator-phone">Телефон *</label>
+            <input class="h-12 w-full rounded-md border border-[#4a4a4a] bg-[#121212] px-4 text-base text-white placeholder:text-[#777] transition duration-200 hover:border-[#c8a265] focus-visible:border-[#c8a265] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#705217]" id="calculator-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-invalid="false" aria-describedby="calculator-phone-error">
+            <p id="calculator-phone-error" class="error-msg hidden mt-1 text-xs text-red-400">Введіть номер телефону.</p>
+          </div>
+          <div class="form-field consultation-field-wide min-w-0 md:col-span-2">
+            <label class="mb-2 block text-sm font-medium text-[#d4c5a8]" for="calculator-telegram">Telegram (необов'язково)</label>
+            <input class="h-12 w-full rounded-md border border-[#4a4a4a] bg-[#121212] px-4 text-base text-white placeholder:text-[#777] transition duration-200 hover:border-[#c8a265] focus-visible:border-[#c8a265] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#705217]" id="calculator-telegram" name="telegram" type="text" aria-invalid="false" aria-describedby="calculator-telegram-error">
+            <p id="calculator-telegram-error" class="error-msg hidden mt-1 text-xs text-red-400"></p>
+          </div>
+          <div class="consultation-field-wide md:col-span-2">
+            <div class="modal-consent flex min-h-12 items-start gap-3 text-sm text-[#8e8e8e] transition duration-200 hover:text-white">
+              <input class="mt-1 h-5 w-5 shrink-0 cursor-pointer rounded border-[#4a4a4a] accent-[#c8a265] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#705217] focus-visible:ring-offset-2 focus-visible:ring-offset-[#181818]" id="calculator-consent" name="consent" type="checkbox" required aria-invalid="false" aria-describedby="calculator-consent-error">
+              <label class="cursor-pointer" for="calculator-consent">Погоджуюсь на обробку персональних даних та ознайомлення з <a class="text-[#c8a265] underline underline-offset-2" href="#privacy-policy-content">політикою конфіденційності</a></label>
+            </div>
+            <p id="calculator-consent-error" class="error-msg hidden mt-1 text-xs text-red-400">Необхідно підтвердити згоду.</p>
+          </div>
+          <button type="submit" class="btn-primary min-h-[48px] w-full rounded-md px-6 py-3 font-semibold transition duration-200 hover:bg-[#8a661f] active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4c5a8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#181818] consultation-field-wide md:col-span-2">Надіслати заявку</button>
+          <p class="modal-status consultation-field-wide md:col-span-2" id="calculator-modal-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </div>
 
   <div class="modal" id="hillside-modal" aria-hidden="true"><div class="modal-backdrop" data-modal-close></div><section class="modal-dialog modal-dialog--wide w-full max-w-4xl max-h-[90vh] overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="hillside-modal-title" tabindex="-1"><div class="modal-header"><p class="modal-label">AVORA / КЕЙС ПРОЄКТУ</p><button type="button" class="modal-close min-h-[44px] min-w-[44px]" data-modal-close aria-label="Закрити вікно">×</button></div><div class="modal-content grid gap-8"><div><h2 id="hillside-modal-title">Резиденція на схилі</h2><div class="grid gap-2 rounded-[6px] border border-[#2f2f2f] bg-[#121212] p-4 text-sm text-[#8e8e8e] sm:grid-cols-2 lg:grid-cols-4"><span><strong class="text-white">Площа:</strong> 410 м²</span><span><strong class="text-white">Локація:</strong> Київська обл.</span><span><strong class="text-white">Рік:</strong> 2025</span><span><strong class="text-white">Тип:</strong> Приватна резиденція</span></div></div><div class="grid grid-cols-1 gap-4 md:grid-cols-3"><article class="rounded-[6px] border border-[#2f2f2f] bg-[#121212] p-4"><h3>Бриф</h3><p class="text-[#8e8e8e]">Запит на інтеграцію двоповерхового будинку у складний природний рельєф із панорамним видом.</p></article><article class="rounded-[6px] border border-[#2f2f2f] bg-[#121212] p-4"><h3>Рішення</h3><p class="text-[#8e8e8e]">Консольна тераса, поєднання натурального травертину, темного металу та панорамного скління зі сценаріями денного і вечірнього світла.</p></article><article class="rounded-[6px] border border-[#2f2f2f] bg-[#121212] p-4"><h3>Результат</h3><p class="text-[#8e8e8e]">Живий простір, що органічно продовжує схил і змінює атмосферу залежно від часу доби.</p></article></div>  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2"><img class="aspect-[4/3] w-full rounded-[6px] object-cover" src="assets/images/Hillside%20residence%20visualization.png" alt="Візуалізація резиденції на схилі" loading="lazy"><img class="aspect-[4/3] w-full rounded-[6px] object-cover" src="assets/images/Gemini_Generated_Image_lc0wxzlc0wxzlc0w.jpg" alt="Інтер'єр резиденції на схилі" loading="lazy"></div><div><h3 class="mb-4">Відеоогляд архітектури та інтер'єру</h3><div class="aspect-video w-full overflow-hidden rounded-[6px] border border-[#2f2f2f]"><iframe class="h-full w-full border-0" data-case-video src="https://www.youtube-nocookie.com/embed/uzu7SgV8zws" title="Відеоогляд проєкту Резиденція на схилі — AVORA" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div><div class="flex flex-col items-center justify-between gap-3 border-t border-[#2f2f2f] pt-4 sm:flex-row"><button type="button" class="btn-link min-h-[44px]" data-modal-close data-scroll-target="#calculator">Розрахувати вартість схожого проєкту <i class="icon fa-solid fa-arrow-right" aria-hidden="true"></i></button><button type="button" class="btn-primary min-h-[44px]" data-modal-target="#consultation-modal">Обговорити проєкт</button></div></div></section></div>
 
-  <div class="modal" id="consultation-modal" aria-hidden="true"><div class="modal-backdrop" data-modal-close></div><section class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="consultation-modal-title" tabindex="-1"><div class="modal-header"><p class="modal-label">AVORA / КОНСУЛЬТАЦІЯ</p><button type="button" class="modal-close min-h-[44px] min-w-[44px]" data-modal-close aria-label="Закрити вікно">×</button></div><div class="modal-content"><h2 id="consultation-modal-title">Залишити заявку</h2><p>Залиште контакти та коротко опишіть свій задум.</p><form class="modal-form consultation-modal-form" id="consultation-lead-form" action="#" method="post"><div class="form-field"><label for="consultation-name">Ім'я *</label><input id="consultation-name" name="name" type="text" required></div><div class="form-field"><label for="consultation-phone">Телефон *</label><input id="consultation-phone" name="phone" type="tel" required></div><div class="form-field consultation-field-wide"><label for="consultation-direction">Напрям проєктування</label><select id="consultation-direction" name="direction"><option value="" selected disabled>Оберіть напрям</option><option>Архітектура та проєктування</option><option>Дизайн інтер'єру</option><option>Авторський нагляд</option><option>Комплексний проєкт</option></select></div><div class="form-field consultation-field-wide"><label for="consultation-comment">Коментар</label><textarea id="consultation-comment" name="comment" rows="4" placeholder="Розкажіть про ваш майбутній простір..."></textarea></div><label class="modal-consent consultation-field-wide"><input type="checkbox" name="consent" required><span>Погоджуюсь на обробку персональних даних та ознайомлення з <a href="#privacy-policy-content">політикою конфіденційності</a></span></label><button type="submit" class="btn-primary min-h-[48px] consultation-field-wide">Надіслати заявку</button><p class="modal-status consultation-field-wide" id="consultation-modal-status" role="status" aria-live="polite"></p></form></div></section></div>
+  <div class="modal" id="consultation-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <section class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="consultation-modal-title" tabindex="-1">
+      <div class="modal-header"><p class="modal-label">AVORA / КОНСУЛЬТАЦІЯ</p><button type="button" class="modal-close min-h-[44px] min-w-[44px]" data-modal-close aria-label="Закрити вікно">×</button></div>
+      <div class="modal-content">
+        <h2 id="consultation-modal-title">Залишити заявку</h2>
+        <p>Залиште контакти та коротко опишіть свій задум.</p>
+        <form class="modal-form js-validated-form consultation-modal-form mx-auto w-full max-w-[620px] grid grid-cols-1 gap-4 md:grid-cols-2" id="consultationForm" action="#" method="post" novalidate>
+          <div class="form-field min-w-0">
+            <label class="mb-2 block text-sm font-medium text-[#d4c5a8]" for="consultation-name">Ім'я *</label>
+            <input class="h-12 w-full rounded-md border border-[#4a4a4a] bg-[#121212] px-4 text-base text-white placeholder:text-[#777] transition duration-200 hover:border-[#c8a265] focus-visible:border-[#c8a265] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#705217]" id="consultation-name" name="name" type="text" required aria-invalid="false" aria-describedby="consultation-name-error">
+            <p id="consultation-name-error" class="error-msg hidden mt-1 text-xs text-red-400">Введіть ваше ім'я.</p>
+          </div>
+          <div class="form-field min-w-0">
+            <label class="mb-2 block text-sm font-medium text-[#d4c5a8]" for="consultation-phone">Телефон *</label>
+            <input class="h-12 w-full rounded-md border border-[#4a4a4a] bg-[#121212] px-4 text-base text-white placeholder:text-[#777] transition duration-200 hover:border-[#c8a265] focus-visible:border-[#c8a265] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#705217]" id="consultation-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-invalid="false" aria-describedby="consultation-phone-error">
+            <p id="consultation-phone-error" class="error-msg hidden mt-1 text-xs text-red-400">Введіть номер телефону.</p>
+          </div>
+          <div class="form-field consultation-field-wide min-w-0 md:col-span-2">
+            <label class="mb-2 block text-sm font-medium text-[#d4c5a8]" for="consultation-direction">Напрям проєктування</label>
+            <select class="h-12 w-full rounded-md border border-[#4a4a4a] bg-[#121212] px-4 text-base text-white transition duration-200 hover:border-[#c8a265] focus-visible:border-[#c8a265] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#705217]" id="consultation-direction" name="direction" required aria-invalid="false" aria-describedby="consultation-direction-error">
+              <option value="" selected disabled>Оберіть напрям</option>
+              <option>Архітектура та проєктування</option>
+              <option>Дизайн інтер'єру</option>
+              <option>Авторський нагляд</option>
+              <option>Комплексний проєкт</option>
+            </select>
+            <p id="consultation-direction-error" class="error-msg hidden mt-1 text-xs text-red-400">Оберіть напрям проєктування.</p>
+          </div>
+          <div class="form-field consultation-field-wide min-w-0 md:col-span-2">
+            <label class="mb-2 block text-sm font-medium text-[#d4c5a8]" for="consultation-comment">Коментар</label>
+            <textarea class="min-h-[120px] w-full resize-y rounded-md border border-[#4a4a4a] bg-[#121212] px-4 py-3 text-base text-white placeholder:text-[#777] transition duration-200 hover:border-[#c8a265] focus-visible:border-[#c8a265] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#705217]" id="consultation-comment" name="comment" rows="4" placeholder="Розкажіть про ваш майбутній простір..." aria-invalid="false" aria-describedby="consultation-comment-error"></textarea>
+            <p id="consultation-comment-error" class="error-msg hidden mt-1 text-xs text-red-400"></p>
+          </div>
+          <div class="consultation-field-wide md:col-span-2">
+            <div class="modal-consent flex min-h-12 items-start gap-3 text-sm text-[#8e8e8e] transition duration-200 hover:text-white">
+              <input class="mt-1 h-5 w-5 shrink-0 cursor-pointer rounded border-[#4a4a4a] accent-[#c8a265] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#705217] focus-visible:ring-offset-2 focus-visible:ring-offset-[#181818]" id="consultation-consent" name="consent" type="checkbox" required aria-invalid="false" aria-describedby="consultation-consent-error">
+              <label class="cursor-pointer" for="consultation-consent">Погоджуюсь на обробку персональних даних та ознайомлення з <a class="text-[#c8a265] underline underline-offset-2" href="#privacy-policy-content">політикою конфіденційності</a></label>
+            </div>
+            <p id="consultation-consent-error" class="error-msg hidden mt-1 text-xs text-red-400">Необхідно підтвердити згоду.</p>
+          </div>
+          <button type="submit" class="btn-primary min-h-[48px] w-full rounded-md px-6 py-3 font-semibold transition duration-200 hover:bg-[#8a661f] active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4c5a8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#181818] consultation-field-wide md:col-span-2">Надіслати заявку</button>
+          <p class="modal-status consultation-field-wide md:col-span-2" id="consultation-modal-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal" id="successModal" aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close aria-hidden="true"></div>
+    <section class="modal-dialog relative z-10 w-[calc(100%-24px)] max-w-md rounded-[6px] border border-[#705217] bg-[#181818] text-white shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="successModal-title" aria-describedby="successModal-description" tabindex="-1">
+      <div class="flex min-h-[64px] items-center justify-between gap-4 border-b border-[#2f2f2f] px-5 py-4 sm:px-6">
+        <p class="text-xs font-bold tracking-[0.14em] text-[#c8a265]">AVORA / ЗАЯВКА</p>
+        <button type="button" class="flex h-11 w-11 items-center justify-center rounded-[6px] border border-[#705217] text-2xl leading-none text-white transition duration-200 hover:border-[#d4c5a8] hover:text-[#d4c5a8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4c5a8]" data-modal-close aria-label="Закрити вікно успішної відправки">×</button>
+      </div>
+      <div class="grid gap-5 px-5 py-8 text-center sm:px-8">
+        <h2 id="successModal-title" class="text-2xl font-semibold">Дякуємо!</h2>
+        <p id="successModal-description" class="text-sm leading-6 text-[#b8b8b8]">Дякуємо! Ваша заявка успішно пройшла клієнтську валідацію. Демонстрація успішного надсилання.</p>
+        <button type="button" class="btn-primary mx-auto min-h-[48px] w-full max-w-[220px] rounded-[6px] px-6 py-3 font-semibold transition duration-200 hover:bg-[#8a661f] active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4c5a8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#181818]" data-modal-close>Закрити</button>
+      </div>
+    </section>
+  </div>
 
   <footer class="site-footer border-t border-[#2f2f2f] bg-[#121212] text-[#8e8e8e]">
     <div class="container footer-grid grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-12">
