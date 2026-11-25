@@ -2,6 +2,7 @@
 document.addEventListener("DOMContentLoaded", function () {
   const phoneRegex = /^\+380\d{9}$/;
   const telegramRegex = /^@[A-Za-z0-9_]{4,32}$/;
+  const nameRegex = /^[A-Za-zА-Яа-яІіЇїЄєҐґ'’ -]{2,50}$/;
 
   function showError(input, errorId, message) {
     const error = document.getElementById(errorId);
@@ -32,8 +33,25 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function validateName(input, errorId) {
-    if (!input.value.trim()) {
+    const value = input.value.trim();
+
+    if (!value) {
       showError(input, errorId, "Введіть ваше ім’я.");
+      return false;
+    }
+
+    if (/[^A-Za-zА-Яа-яІіЇїЄєҐґ'’ -]/.test(value)) {
+      showError(input, errorId, "Ім’я може містити лише літери, дефіс та апостроф (без цифр і спецсимволів).");
+      return false;
+    }
+
+    if (value.length < 2) {
+      showError(input, errorId, "Ім’я повинно містити мінімум 2 літери.");
+      return false;
+    }
+
+    if (!nameRegex.test(value)) {
+      showError(input, errorId, "Ім’я повинно містити не більше 50 символів.");
       return false;
     }
 
@@ -294,6 +312,9 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       input.addEventListener("input", function () {
+        if (input.name === "name") {
+          input.value = input.value.replace(/[^A-Za-zА-Яа-яІіЇїЄєҐґ'’ -]/g, "");
+        }
         if (input.name === "phone") normalizePhoneInput(input);
         validateField(input);
       });
