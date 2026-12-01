@@ -11,6 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
   <link rel="stylesheet" href="css/style.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="js/comparison.js" defer></script>
@@ -47,7 +49,7 @@
       <div class="container hero-content">
         <p class="eyebrow">Архітектурне бюро AVORA</p>
         <h1 id="hero-title">Архітектура світла, тіні та точної геометрії</h1>
-        <p class="hero-subtitle">AVORA проектує приватні резиденції, пентхауси та готелі, у яких форма підпорядкована відчуттю простору.</p>
+        <p class="hero-subtitle">AVORA проєктує <span id="typed-avora" class="text-[#d4c5a8] font-medium"></span></p>
         <div class="hero-actions flex w-full flex-col items-stretch gap-3 sm:flex-row sm:items-center">
           <button type="button" class="btn-primary min-h-[44px] w-full sm:w-auto" data-modal-target="#consultation-modal">Обговорити проєкт</button>
           <a href="#projects" class="btn-link min-h-[44px] justify-center sm:w-auto">Дивитись проєкти <i class="icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
@@ -81,16 +83,81 @@
     </div></div></section>
 
     <section class="projects border-b border-[#2f2f2f]" id="projects" aria-labelledby="projects-title"><div class="container"><div class="section-heading"><div><p class="eyebrow">Портфоліо</p><h2 id="projects-title">Точність у деталях</h2></div><a href="#consultation" class="btn-link min-h-[44px]">Обговорити проєкт <i class="icon fa-solid fa-arrow-right" aria-hidden="true"></i></a></div><div class="project-grid grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      <article class="project-card transition duration-300 hover:-translate-y-1 hover:shadow-lg" id="project-hillside"><img src="assets/images/Hillside%20residence%20visualization.png" alt="Резиденція на схилі" width="640" height="480" loading="lazy"><div class="project-card-content"><h3>Резиденція на схилі</h3><div class="project-meta"><span>410 м²</span><span>Київська обл.</span></div><button type="button" class="btn-link min-h-[44px]" data-modal-target="#hillside-modal">Дивитись проєкт <i class="icon fa-solid fa-arrow-right" aria-hidden="true"></i></button></div></article>
-      <article class="project-card transition duration-300 hover:-translate-y-1 hover:shadow-lg" id="project-penthouse"><img src="assets/images/penthouse.png" alt="Пентхаус з видом на місто" width="640" height="480" loading="lazy"><div class="project-card-content"><h3>Пентхаус з видом на місто</h3><div class="project-meta"><span>185 м²</span><span>Київ</span></div><a class="inline-flex min-h-[44px] items-center" href="#consultation">Обговорити схожий проєкт <i class="icon fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></article>
-      <article class="project-card transition duration-300 hover:-translate-y-1 hover:shadow-lg" id="project-hotel"><img src="assets/images/hotel.png" alt="Бутик-готель AVORA" width="640" height="480" loading="lazy"><div class="project-card-content"><h3>Бутик-готель AVORA</h3><div class="project-meta"><span>2 400 м²</span><span>Львів</span></div><a class="inline-flex min-h-[44px] items-center" href="#consultation">Обговорити схожий проєкт <i class="icon fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></article>
+      <article class="project-card border border-[#2f2f2f] bg-[#181818] transition duration-300 hover:-translate-y-1 hover:shadow-lg" id="project-hillside"><a class="block aspect-[4/3] cursor-pointer overflow-hidden" href="assets/images/Hillside%20residence%20visualization.png" data-fancybox="avora-gallery" data-caption="Резиденція на схилі — 410 м², Київська обл. Архітектура враховує природний рельєф ділянки: каскадні тераси, панорамне скління та натуральні матеріали поєднують будинок із навколишнім ландшафтом."><img class="block h-full w-full object-cover" src="assets/images/Hillside%20residence%20visualization.png" alt="Резиденція на схилі" width="640" height="480" loading="lazy"></a><div class="project-card-content"><h3>Резиденція на схилі</h3><div class="project-meta"><span>410 м²</span><span>Київська обл.</span></div><button type="button" class="btn-link min-h-[44px]" data-modal-target="#hillside-modal">Дивитись проєкт <i class="icon fa-solid fa-arrow-right" aria-hidden="true"></i></button></div></article>
+      <article class="project-card border border-[#2f2f2f] bg-[#181818] transition duration-300 hover:-translate-y-1 hover:shadow-lg" id="project-penthouse"><a class="block aspect-[4/3] cursor-pointer overflow-hidden" href="assets/images/penthouse.png" data-fancybox="avora-gallery" data-caption="Пентхаус з видом на місто — 185 м², Київ. Відкрите планування, стримана палітра та панорамні вікна підкреслюють краєвид, а продумане зонування зберігає приватність і комфорт у щоденному користуванні."><img class="block h-full w-full object-cover" src="assets/images/penthouse.png" alt="Пентхаус з видом на місто" width="640" height="480" loading="lazy"></a><div class="project-card-content"><h3>Пентхаус з видом на місто</h3><div class="project-meta"><span>185 м²</span><span>Київ</span></div><a class="inline-flex min-h-[44px] items-center" href="#consultation">Обговорити схожий проєкт <i class="icon fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></article>
+      <article class="project-card border border-[#2f2f2f] bg-[#181818] transition duration-300 hover:-translate-y-1 hover:shadow-lg" id="project-hotel"><a class="block aspect-[4/3] cursor-pointer overflow-hidden" href="assets/images/hotel.png" data-fancybox="avora-gallery" data-caption="Бутик-готель AVORA — 2 400 м², Львів. Проєкт поєднує виразну архітектуру з гостинними інтер'єрами: чітка навігація, природні фактури та гнучкі спільні простори формують цілісний досвід для гостей."><img class="block h-full w-full object-cover" src="assets/images/hotel.png" alt="Бутик-готель AVORA" width="640" height="480" loading="lazy"></a><div class="project-card-content"><h3>Бутик-готель AVORA</h3><div class="project-meta"><span>2 400 м²</span><span>Львів</span></div><a class="inline-flex min-h-[44px] items-center" href="#consultation">Обговорити схожий проєкт <i class="icon fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></article>
     </div></div></section>
 
-    <section class="testimonials border-b border-[#2f2f2f]" id="testimonials" aria-labelledby="testimonials-title"><div class="container"><div class="section-heading"><div><p class="eyebrow">Відгуки клієнтів</p><h2 id="testimonials-title">Простір, якому довіряють</h2><p>Ми залишаємося поруч від першого ескізу до останньої деталі реалізації.</p></div></div><div class="testimonial-grid grid gap-6 md:grid-cols-3">
-      <article class="testimonial-card"><div class="testimonial-rating" aria-label="5 з 5 зірок">★★★★★</div><blockquote>«AVORA почула наш спосіб життя і перетворила його на дім. Кожне рішення має сенс, а процес був прозорим на всіх етапах.»</blockquote><footer><strong>Олена та Максим</strong><span>Приватна резиденція, Київська обл.</span></footer></article>
-      <article class="testimonial-card"><div class="testimonial-rating" aria-label="5 з 5 зірок">★★★★★</div><blockquote>«Команда тримала баланс між характером бренду та щоденною функціональністю. Готель отримав простір, до якого хочеться повертатися.»</blockquote><footer><strong>Андрій К.</strong><span>Бутик-готель, Львів</span></footer></article>
-      <article class="testimonial-card"><div class="testimonial-rating" aria-label="5 з 5 зірок">★★★★★</div><blockquote>«Ми отримали не просто красивий інтер'єр, а зрозумілу систему матеріалів, світла й меблів, яку легко реалізувати.»</blockquote><footer><strong>Ірина Л.</strong><span>Пентхаус, Київ</span></footer></article>
-    </div></div></section>
+    <section class="testimonials border-b border-[#2f2f2f] bg-[#121212]" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Відгуки клієнтів</p>
+            <h2 id="testimonials-title">Простір, якому довіряють</h2>
+            <p>Ми залишаємося поруч від першого ескізу до останньої деталі реалізації.</p>
+          </div>
+        </div>
+        <div class="mb-4 flex justify-end gap-3">
+          <button type="button" class="swiper-button-prev !static !m-0 !h-11 !w-11 rounded-full border border-[#2f2f2f] bg-[#121212] text-[#d4c5a8] hover:border-[#705217] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#705217]" aria-label="Попередній відгук"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+          <button type="button" class="swiper-button-next !static !m-0 !h-11 !w-11 rounded-full border border-[#2f2f2f] bg-[#121212] text-[#d4c5a8] hover:border-[#705217] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#705217]" aria-label="Наступний відгук"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+        </div>
+        <div class="reviews-swiper swiper relative pb-12" role="region" aria-label="Відгуки клієнтів AVORA" aria-roledescription="карусель">
+          <div class="swiper-wrapper">
+            <article class="swiper-slide h-auto">
+              <div class="flex h-full flex-col rounded-[6px] border border-[#2f2f2f] bg-[#181818] p-6">
+                <div class="mb-4 text-[#d4c5a8] tracking-[0.2em]" aria-label="5 з 5 зірок"><span aria-hidden="true">★★★★★</span></div>
+                <blockquote class="mb-6 flex-1 leading-relaxed text-[#e5e5e5]">«Команда уважно врахувала рельєф ділянки й вид на долину. Будинок органічно вписався у схил, а завдяки продуманим вікнам у кожній кімнаті є своє світло й відчуття простору.»</blockquote>
+                <footer class="flex flex-col gap-1">
+                  <strong class="text-[#d4c5a8]">Олександр Ковальчук</strong>
+                  <span class="text-sm text-[#8e8e8e]">Резиденція на схилі · 410 м² · Київська обл.</span>
+                </footer>
+              </div>
+            </article>
+            <article class="swiper-slide h-auto">
+              <div class="flex h-full flex-col rounded-[6px] border border-[#2f2f2f] bg-[#181818] p-6">
+                <div class="mb-4 text-[#d4c5a8] tracking-[0.2em]" aria-label="5 з 5 зірок"><span aria-hidden="true">★★★★★</span></div>
+                <blockquote class="mb-6 flex-1 leading-relaxed text-[#e5e5e5]">«Панорамний вид був головною перевагою квартири, і AVORA зуміла зробити його частиною інтер'єру, а не просто декорацією. Планування стало зручнішим, а матеріали підібрали так, що простір виглядає цілісно й затишно.»</blockquote>
+                <footer class="flex flex-col gap-1">
+                  <strong class="text-[#d4c5a8]">Ірина Мельник</strong>
+                  <span class="text-sm text-[#8e8e8e]">Пентхаус з панорамним видом · 185 м² · Київ</span>
+                </footer>
+              </div>
+            </article>
+            <article class="swiper-slide h-auto">
+              <div class="flex h-full flex-col rounded-[6px] border border-[#2f2f2f] bg-[#181818] p-6">
+                <div class="mb-4 text-[#d4c5a8] tracking-[0.2em]" aria-label="5 з 5 зірок"><span aria-hidden="true">★★★★★</span></div>
+                <blockquote class="mb-6 flex-1 leading-relaxed text-[#e5e5e5]">«Для готелю було важливо поєднати виразний характер із комфортом для гостей. Архітектори продумали маршрут від входу до номерів і спільних зон, а команда супроводжувала реалізацію та допомагала вчасно вирішувати деталі.»</blockquote>
+                <footer class="flex flex-col gap-1">
+                  <strong class="text-[#d4c5a8]">Тарас Савченко</strong>
+                  <span class="text-sm text-[#8e8e8e]">Бутик-готель AVORA · 2 400 м² · Львів</span>
+                </footer>
+              </div>
+            </article>
+            <article class="swiper-slide h-auto">
+              <div class="flex h-full flex-col rounded-[6px] border border-[#2f2f2f] bg-[#181818] p-6">
+                <div class="mb-4 text-[#d4c5a8] tracking-[0.2em]" aria-label="5 з 5 зірок"><span aria-hidden="true">★★★★★</span></div>
+                <blockquote class="mb-6 flex-1 leading-relaxed text-[#e5e5e5]">«Ми хотіли мінімалістичний дім, але не холодний. AVORA знайшла правильний баланс натуральних фактур, денного світла й приватності. Особливо цінуємо, що рішення залишилися практичними для щоденного життя за містом.»</blockquote>
+                <footer class="flex flex-col gap-1">
+                  <strong class="text-[#d4c5a8]">Марина Демченко</strong>
+                  <span class="text-sm text-[#8e8e8e]">Заміський мінімалістичний котедж · 290 м²</span>
+                </footer>
+              </div>
+            </article>
+            <article class="swiper-slide h-auto">
+              <div class="flex h-full flex-col rounded-[6px] border border-[#2f2f2f] bg-[#181818] p-6">
+                <div class="mb-4 text-[#d4c5a8] tracking-[0.2em]" aria-label="5 з 5 зірок"><span aria-hidden="true">★★★★★</span></div>
+                <blockquote class="mb-6 flex-1 leading-relaxed text-[#e5e5e5]">«Світлові сценарії змінили відчуття квартири протягом дня: для роботи є чітке функціональне світло, а ввечері — м'яке й спокійне. Усі системи прості в керуванні, а проєктна команда подбала про деталі ще до початку ремонту.»</blockquote>
+                <footer class="flex flex-col gap-1">
+                  <strong class="text-[#d4c5a8]">Дмитро Бондаренко</strong>
+                  <span class="text-sm text-[#8e8e8e]">Апартаменти зі світловими сценаріями · 140 м²</span>
+                </footer>
+              </div>
+            </article>
+          </div>
+          <div class="swiper-pagination !bottom-0 [&_.swiper-pagination-bullet]:bg-[#8e8e8e] [&_.swiper-pagination-bullet-active]:bg-[#d4c5a8]"></div>
+        </div>
+      </div>
+    </section>
 
     <section class="calculator border-b border-[#2f2f2f]" id="calculator" aria-labelledby="calculator-title">
       <div class="container feature-layout calculator-layout"><div class="feature-copy"><p class="eyebrow">Попередня оцінка</p><h2 id="calculator-title">Розрахуйте орієнтовну вартість</h2><p>Оберіть параметри проєкту, щоб отримати приблизний діапазон вартості послуг.</p><img class="service-icon feature-icon" src="assets/icons/icon-cost-calculator.svg" alt="Іконка калькулятора та плану поверху" width="240" height="240" loading="lazy">
@@ -254,5 +321,9 @@
     </div>
     <p id="privacy-policy-content" class="container mt-4 text-xs text-[#8e8e8e]">Ми використовуємо надані контактні дані лише для зв’язку щодо вашого проєкту та не передаємо їх третім особам без вашої згоди.</p>
   </footer>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  <script src="js/plugins.js"></script>
 </body>
 </html>

@@ -739,6 +739,7 @@ legend {
 }
 
 .project-card > img {
+  display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
@@ -786,6 +787,11 @@ legend {
    ========================================================================== */
 .testimonials {
   background: var(--bg-surface);
+}
+
+#testimonials .swiper-button-prev::after,
+#testimonials .swiper-button-next::after {
+  content: none;
 }
 
 .testimonial-card {
