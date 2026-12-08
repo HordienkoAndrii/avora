@@ -7,6 +7,7 @@
     const areaError = document.querySelector("#area-error");
     const costOutput = document.querySelector("#cost-value");
     const calculateButton = form && form.querySelector('[data-modal-target="#calculator-modal"]');
+    const calculatorModal = document.querySelector("#calculator-modal");
     const modalParameters = document.querySelector("#modal-project-parameters");
     const modalCost = document.querySelector("#modal-project-cost");
     const rateStatus = document.querySelector("[data-rate-status]");
@@ -145,6 +146,9 @@
     }
 
     function updateModal(area, objectType, costText, isAreaValid, isEstimate) {
+      if (!calculatorModal || !calculatorModal.classList.contains("is-open")) {
+        return;
+      }
       if (modalParameters) {
         const areaLabel = isAreaValid ? areaFormatter.format(area) + " м²" : "—";
         modalParameters.textContent = areaLabel + " / " + objectType.label;

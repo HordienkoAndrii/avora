@@ -5,21 +5,28 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (siteHeader && menuToggle && navigation) {
     let lastScrollY = window.scrollY;
+    let headerUpdateScheduled = false;
 
     function updateHeaderVisibility() {
-      const currentScrollY = window.scrollY;
+      if (headerUpdateScheduled) return;
+      headerUpdateScheduled = true;
 
-      if (
-        navigation.classList.contains("is-open") ||
-        currentScrollY <= 8 ||
-        currentScrollY < lastScrollY
-      ) {
-        siteHeader.classList.remove("is-hidden");
-      } else if (currentScrollY > lastScrollY) {
-        siteHeader.classList.add("is-hidden");
-      }
+      window.requestAnimationFrame(function () {
+        headerUpdateScheduled = false;
+        const currentScrollY = window.scrollY;
 
-      lastScrollY = currentScrollY;
+        if (
+          navigation.classList.contains("is-open") ||
+          currentScrollY <= 8 ||
+          currentScrollY < lastScrollY
+        ) {
+          siteHeader.classList.remove("is-hidden");
+        } else if (currentScrollY > lastScrollY) {
+          siteHeader.classList.add("is-hidden");
+        }
+
+        lastScrollY = currentScrollY;
+      });
     }
 
     window.addEventListener("scroll", updateHeaderVisibility, { passive: true });
@@ -75,6 +82,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const modalTriggers = document.querySelectorAll("[data-modal-target]");
   const calculator = document.querySelector("#cost-calculator");
+  const calculatorModal = document.querySelector("#calculator-modal");
   let activeModal = null;
   let lastFocusedElement = null;
 
@@ -107,11 +115,10 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function updateCalculatorSummary() {
-    const modal = document.querySelector("#calculator-modal");
-    if (!modal) return;
+    if (!calculatorModal || activeModal !== calculatorModal) return;
     const summary = getCalculatorSummary();
-    const parameters = modal.querySelector("#modal-project-parameters");
-    const cost = modal.querySelector("#modal-project-cost");
+    const parameters = calculatorModal.querySelector("#modal-project-parameters");
+    const cost = calculatorModal.querySelector("#modal-project-cost");
     if (parameters) parameters.textContent = summary.parameters;
     if (cost) cost.textContent = summary.cost;
   }
@@ -248,7 +255,11 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   if (calculator) {
-    calculator.addEventListener("input", updateCalculatorSummary);
+    calculator.addEventListener("input", function () {
+      if (activeModal === calculatorModal) {
+        updateCalculatorSummary();
+      }
+    });
   }
 
   document.addEventListener("avora:form-success", function () {
