@@ -163,8 +163,52 @@ button {
 }
 
 .icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
   color: var(--icon-color);
   font-size: var(--icon-size);
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+i.icon {
+  font-style: normal;
+}
+
+i.fa-brands {
+  display: inline-block;
+  font-size: 1.15em;
+  font-style: normal;
+  line-height: 1;
+}
+
+.fa-arrow-right::before {
+  content: "→";
+}
+
+.fa-arrow-up-right-from-square::before {
+  content: "↗";
+}
+
+.fa-instagram::before {
+  content: "◎";
+}
+
+.fa-telegram::before {
+  content: "➤";
+}
+
+.fa-linkedin-in::before {
+  content: "in";
+  font-weight: 700;
 }
 
 .visually-hidden {
@@ -443,7 +487,11 @@ input:focus-visible {
 .hero {
   min-height: 720px;
   padding: 150px 0;
-  background: var(--hero-overlay), url("../assets/images/Hillside residence visualization.png") center / cover no-repeat;
+  background: var(--hero-overlay), url("../assets/images/hillside-residence-optimized.jpg") center / cover no-repeat;
+  background-image: var(--hero-overlay), image-set(
+    url("../assets/images/hillside-residence-optimized.webp") type("image/webp"),
+    url("../assets/images/hillside-residence-optimized.jpg") type("image/jpeg")
+  );
   display: flex;
   align-items: center;
 }
@@ -871,6 +919,7 @@ legend {
 
 .video-frame,
 .location-map {
+  position: relative;
   width: 100%;
   max-width: 100%;
   overflow: hidden;
@@ -884,6 +933,42 @@ legend {
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+.embed-facade {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 0;
+  background: linear-gradient(135deg, var(--bg-surface), var(--bg-surface-dark));
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.embed-facade:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: -4px;
+}
+
+.embed-facade__icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid var(--accent-light);
+  border-radius: 50%;
+  color: var(--accent-light);
+}
+
+.embed-facade__icon svg {
+  width: 20px;
+  height: 20px;
 }
 
 .video-frame iframe:focus-visible,
@@ -1424,19 +1509,24 @@ legend {
     font-size: 19px;
   }
 
+  .menu-icon {
+    width: 20px;
+    height: 20px;
+  }
+
   .header-inner > .btn-primary {
     display: none;
   }
 
-  .mobile-menu-toggle .fa-xmark {
+  .mobile-menu-toggle .menu-icon-close {
     display: none;
   }
 
-  .site-header.is-open .mobile-menu-toggle .fa-bars {
+  .site-header.is-open .mobile-menu-toggle .menu-icon-bars {
     display: none;
   }
 
-  .site-header.is-open .mobile-menu-toggle .fa-xmark {
+  .site-header.is-open .mobile-menu-toggle .menu-icon-close {
     display: inline-block;
   }
   

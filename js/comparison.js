@@ -15,11 +15,22 @@
     return;
   }
 
+  let pointerFrame = 0;
+  let latestPointerClientX = 0;
+
   function setPositionFromPointer(event) {
-    const bounds = widget.getBoundingClientRect();
-    const position = ((event.clientX - bounds.left) / bounds.width) * 100;
-    range.value = String(Math.min(100, Math.max(0, position)));
-    updateComparison(range.value);
+    latestPointerClientX = event.clientX;
+    if (pointerFrame) {
+      return;
+    }
+
+    pointerFrame = requestAnimationFrame(function () {
+      pointerFrame = 0;
+      const bounds = widget.getBoundingClientRect();
+      const position = ((latestPointerClientX - bounds.left) / bounds.width) * 100;
+      range.value = String(Math.min(100, Math.max(0, position)));
+      updateComparison(range.value);
+    });
   }
 
   function updateComparison(value) {
