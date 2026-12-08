@@ -623,8 +623,16 @@ legend {
   border-radius: var(--radius-button);
   background: var(--bg-surface);
   color: var(--text-primary);
+  color-scheme: dark;
   font-size: 16px;
   transition: border-color var(--transition-fast);
+}
+
+.form-field input[type="number"]::-webkit-inner-spin-button,
+.form-field input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
+  cursor: pointer;
+  filter: sepia(0.7) saturate(2) hue-rotate(355deg) brightness(1.05);
 }
 
 .form-field input[type="number"]:focus-visible,
