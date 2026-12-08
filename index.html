@@ -162,7 +162,41 @@
     <section class="calculator border-b border-[#2f2f2f]" id="calculator" aria-labelledby="calculator-title">
       <div class="container feature-layout calculator-layout"><div class="feature-copy"><p class="eyebrow">Попередня оцінка</p><h2 id="calculator-title">Розрахуйте орієнтовну вартість</h2><p>Оберіть параметри проєкту, щоб отримати приблизний діапазон вартості послуг.</p><img class="service-icon feature-icon" src="assets/icons/icon-cost-calculator.svg" alt="Іконка калькулятора та плану поверху" width="240" height="240" loading="lazy">
         <aside class="mt-6 min-w-0 max-w-full rounded-[6px] border border-[#2f2f2f] bg-[#181818] p-4" aria-labelledby="exchange-rate-title" aria-live="polite"><p class="eyebrow mb-2">Прозорий розрахунок</p><h3 id="exchange-rate-title" class="mb-3 text-base">Орієнтовний курс розрахунку</h3><div class="grid gap-2 text-sm text-[#8e8e8e]"><p class="flex items-center justify-between gap-3"><span>1 USD</span><strong class="text-[#d4c5a8]" data-rate-display="USD">41,50 ₴</strong></p><p class="flex items-center justify-between gap-3"><span>1 EUR</span><strong class="text-[#d4c5a8]" data-rate-display="EUR">45,11 ₴</strong></p></div><p class="mt-3 text-xs text-[#8e8e8e]" data-rate-status>Fallback-курс до оновлення даних НБУ</p><a class="mt-3 inline-flex min-h-[36px] items-center text-xs text-[#d4c5a8] transition duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#705217]" href="https://bank.gov.ua/ua/markets/exchangerates" target="_blank" rel="noopener noreferrer">Джерело: НБУ <i class="icon fa-solid fa-arrow-up-right-from-square ml-2" aria-hidden="true"></i></a></aside></div>
-        <form class="calculator-form" id="cost-calculator" action="#" method="post"><div class="form-field"><label for="area">Площа об'єкта, м²</label><input id="area" name="area" type="number" min="20" max="10000" step="5" value="120" placeholder="Наприклад, 120" required></div><fieldset class="form-field"><legend>Тип об'єкта</legend><div class="radio-group"><label class="choice"><input type="radio" name="object-type" value="residential" data-rate="40" checked> Житлове</label><label class="choice"><input type="radio" name="object-type" value="commercial" data-rate="55"> Комерційне</label></div></fieldset><fieldset class="form-field"><legend>Додаткові послуги</legend><div class="checkbox-group"><label class="choice"><input type="checkbox" name="service[]" value="supervision" data-multiplier="0.2"> Авторський нагляд (+20%)</label><label class="choice"><input type="checkbox" name="service[]" value="furniture" data-multiplier="0.15"> Підбір меблів (+15%)</label></div></fieldset><fieldset class="form-field min-w-0"><legend>Валюта розрахунку</legend><div class="grid grid-cols-3 gap-1 rounded-[4px] border border-[#2f2f2f] bg-[#121212] p-1"><label class="min-w-0 cursor-pointer"><input class="peer sr-only" type="radio" name="currency" value="USD" checked><span class="flex min-h-[44px] items-center justify-center rounded-[4px] px-2 text-center text-xs text-[#8e8e8e] transition-all duration-300 peer-checked:bg-[#705217] peer-checked:text-white peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-[#d4c5a8]">USD ($)</span></label><label class="min-w-0 cursor-pointer"><input class="peer sr-only" type="radio" name="currency" value="EUR"><span class="flex min-h-[44px] items-center justify-center rounded-[4px] px-2 text-center text-xs text-[#8e8e8e] transition-all duration-300 peer-checked:bg-[#705217] peer-checked:text-white peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-[#d4c5a8]">EUR (€)</span></label><label class="min-w-0 cursor-pointer"><input class="peer sr-only" type="radio" name="currency" value="UAH"><span class="flex min-h-[44px] items-center justify-center rounded-[4px] px-2 text-center text-xs text-[#8e8e8e] transition-all duration-300 peer-checked:bg-[#705217] peer-checked:text-white peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-[#d4c5a8]">UAH (₴)</span></label></div></fieldset><output class="calculator-result" id="calculator-output" name="estimated-cost" aria-live="polite"><span>Орієнтовна вартість</span><strong id="cost-value">$4,800 – $5,760</strong></output><button type="button" class="btn-primary min-h-[44px]" data-modal-target="#calculator-modal">Отримати точний прорахунок</button></form>
+        <form class="calculator-form" id="cost-calculator" action="#" method="post">
+          <div class="form-field">
+            <label for="area">Площа об'єкта, м²</label>
+            <input id="area" name="area" type="number" min="20" max="10000" step="5" value="120" placeholder="Наприклад, 120" required aria-invalid="false" aria-describedby="area-error">
+            <p id="area-error" class="error-msg mt-1.5 min-h-4 text-xs text-red-400" role="status"></p>
+          </div>
+          <fieldset class="form-field">
+            <legend>Тип об'єкта</legend>
+            <div class="radio-group">
+              <label class="choice"><input type="radio" name="object-type" value="residential" data-rate="40" checked> Житлове</label>
+              <label class="choice"><input type="radio" name="object-type" value="commercial" data-rate="55"> Комерційне</label>
+            </div>
+          </fieldset>
+          <fieldset class="form-field">
+            <legend>Додаткові послуги</legend>
+            <div class="checkbox-group">
+              <label class="choice"><input type="checkbox" name="service[]" value="supervision" data-multiplier="0.2"> Авторський нагляд (+20%)</label>
+              <label class="choice"><input type="checkbox" name="service[]" value="furniture" data-multiplier="0.15"> Підбір меблів (+15%)</label>
+            </div>
+          </fieldset>
+          <fieldset class="form-field min-w-0">
+            <legend>Валюта розрахунку</legend>
+            <div class="grid grid-cols-3 gap-1 rounded-[4px] border border-[#2f2f2f] bg-[#121212] p-1">
+              <label class="min-w-0 cursor-pointer"><input class="peer sr-only" type="radio" name="currency" value="USD" checked><span class="flex min-h-[44px] items-center justify-center rounded-[4px] px-2 text-center text-xs text-[#8e8e8e] transition-all duration-300 peer-checked:bg-[#705217] peer-checked:text-white peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-[#d4c5a8]">USD ($)</span></label>
+              <label class="min-w-0 cursor-pointer"><input class="peer sr-only" type="radio" name="currency" value="EUR"><span class="flex min-h-[44px] items-center justify-center rounded-[4px] px-2 text-center text-xs text-[#8e8e8e] transition-all duration-300 peer-checked:bg-[#705217] peer-checked:text-white peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-[#d4c5a8]">EUR (€)</span></label>
+              <label class="min-w-0 cursor-pointer"><input class="peer sr-only" type="radio" name="currency" value="UAH"><span class="flex min-h-[44px] items-center justify-center rounded-[4px] px-2 text-center text-xs text-[#8e8e8e] transition-all duration-300 peer-checked:bg-[#705217] peer-checked:text-white peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-[#d4c5a8]">UAH (₴)</span></label>
+            </div>
+          </fieldset>
+          <output class="calculator-result" id="calculator-output" name="estimated-cost" aria-live="polite">
+            <span>Орієнтовна вартість</span>
+            <strong id="cost-value">$4,800 – $5,760</strong>
+          </output>
+          <p class="text-xs leading-relaxed text-[#8e8e8e]">Базова ставка: $40/м² для житлового та $55/м² для комерційного об'єкта. Доплати за вибрані послуги додаються до базової ставки; верхня межа діапазону — на 20% вища. Для EUR та UAH застосовується курс НБУ або fallback-курс, вказаний поруч.</p>
+          <button type="button" class="btn-primary min-h-[44px]" data-modal-target="#calculator-modal">Отримати точний прорахунок</button>
+        </form>
       </div>
     </section>
 

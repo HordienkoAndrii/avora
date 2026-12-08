@@ -669,6 +669,14 @@ legend {
   width: 100%;
 }
 
+.calculator-form .btn-primary:disabled,
+.calculator-form .btn-primary:disabled:hover {
+  border-color: #4a4a4a;
+  background: #2f2f2f;
+  color: #d4c5a8;
+  cursor: not-allowed;
+}
+
 .calculator-result {
   display: flex;
   justify-content: space-between;
@@ -1131,12 +1139,37 @@ legend {
   width: min(100%, 620px);
   max-height: min(820px, calc(100dvh - 48px));
   overflow-y: auto;
+  scrollbar-color: var(--accent-bronze) var(--bg-surface);
+  scrollbar-width: thin;
   border: 1px solid var(--line-form);
   border-radius: var(--radius-card);
   background: var(--bg-surface);
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
   transform: translateY(12px);
   transition: transform var(--transition-fast);
+}
+
+.modal-dialog::-webkit-scrollbar {
+  width: 10px;
+}
+
+.modal-dialog::-webkit-scrollbar-track,
+.modal-dialog::-webkit-scrollbar-corner {
+  background: var(--bg-surface);
+}
+
+.modal-dialog::-webkit-scrollbar-thumb {
+  border: 2px solid var(--bg-surface);
+  border-radius: 999px;
+  background: var(--accent-bronze);
+}
+
+.modal-dialog::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-light);
+}
+
+.modal-dialog::-webkit-scrollbar-button {
+  display: none;
 }
 
 .modal-dialog.modal-dialog--wide {

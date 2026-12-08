@@ -91,9 +91,15 @@ document.addEventListener("DOMContentLoaded", function () {
     const area = calculator.querySelector("#area");
     const selectedType = calculator.querySelector('input[name="object-type"]:checked');
     const extras = Array.from(calculator.querySelectorAll('input[name="service[]"]:checked'))
-      .map(function (input) { return input.closest("label").textContent.trim().replace(/\s*\(\+\d+%\)/, ""); });
+      .map(function (input) {
+        const label = input.closest("label");
+        return label ? label.textContent.trim().replace(/\s*\(\+\d+%\)/, "") : input.value;
+      });
     const value = calculator.querySelector("#cost-value");
-    const type = selectedType ? selectedType.closest("label").textContent.trim() : "Тип не вказаний";
+    const typeLabel = selectedType && selectedType.closest("label");
+    const type = selectedType
+      ? (typeLabel ? typeLabel.textContent.trim() : selectedType.value)
+      : "Тип не вказаний";
     return {
       parameters: [(area && area.value ? area.value + " м²" : "Площа не вказана"), type].concat(extras).join(" / "),
       cost: value ? "Приклад розрахунку " + value.textContent : "Приклад розрахунку уточнюється"
@@ -104,8 +110,44 @@ document.addEventListener("DOMContentLoaded", function () {
     const modal = document.querySelector("#calculator-modal");
     if (!modal) return;
     const summary = getCalculatorSummary();
-    modal.querySelector("#modal-project-parameters").textContent = summary.parameters;
-    modal.querySelector("#modal-project-cost").textContent = summary.cost;
+    const parameters = modal.querySelector("#modal-project-parameters");
+    const cost = modal.querySelector("#modal-project-cost");
+    if (parameters) parameters.textContent = summary.parameters;
+    if (cost) cost.textContent = summary.cost;
+  }
+
+  function isCalculatorReady() {
+    if (!calculator) {
+      console.error("Calculator modal cannot open because the calculator form is missing.");
+      return false;
+    }
+
+    const area = calculator.querySelector("#area");
+    const areaError = calculator.querySelector("#area-error");
+    const costOutput = calculator.querySelector("#cost-value");
+    const calculatorTrigger = calculator.querySelector('[data-modal-target="#calculator-modal"]');
+    const selectedType = calculator.querySelector('input[name="object-type"]:checked');
+    const selectedCurrency = calculator.querySelector('input[name="currency"]:checked');
+    if (!area || !areaError || !costOutput || !calculatorTrigger) {
+      console.error("Calculator modal cannot open because required calculator elements are missing.");
+      return false;
+    }
+
+    calculator.dispatchEvent(new Event("avora:calculator-validate"));
+    if (calculatorTrigger.disabled) {
+      if (area.getAttribute("aria-invalid") === "true") {
+        area.focus();
+      } else if (!selectedType) {
+        const typeInput = calculator.querySelector('input[name="object-type"]');
+        if (typeInput) typeInput.focus();
+      } else if (!selectedCurrency) {
+        const currencyInput = calculator.querySelector('input[name="currency"]');
+        if (currencyInput) currencyInput.focus();
+      }
+      return false;
+    }
+
+    return true;
   }
 
   function closeModal() {
@@ -135,6 +177,8 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function openModal(selector) {
+    if (selector === "#calculator-modal" && !isCalculatorReady()) return;
+
     const modal = document.querySelector(selector);
     if (!modal) return;
     if (activeModal) closeModal();
@@ -146,7 +190,13 @@ document.addEventListener("DOMContentLoaded", function () {
     modal.setAttribute("aria-hidden", "false");
     document.body.classList.add("modal-open");
     setBackgroundInert(true, modal);
-    modal.querySelector(".modal-close").focus();
+    const closeButton = modal.querySelector(".modal-close");
+    if (closeButton) {
+      closeButton.focus();
+    } else {
+      const dialog = modal.querySelector(".modal-dialog");
+      if (dialog) dialog.focus();
+    }
   }
 
   modalTriggers.forEach(function (trigger) {
